@@ -26,13 +26,13 @@
         {
             //console.log("3. Fetch Pokemon Data");
             let fetchResponse = await fetch(url);
-            console.log(fetchResponse);
+            //console.log(fetchResponse);
 
             //console.log("4. Convert To JSON");
             let data = await fetchResponse.json();
 
             //console.log("5. Output Data");
-            console.log(data.results[0]);
+            //console.log(data.results[0]);
 
             for(let i = 0; i < data.results.length; i++)
             {
@@ -41,10 +41,10 @@
                 let singleRes = await fetch(singleUrl);
                 let singleData = await singleRes.json();
 
-                console.log(singleData.sprites.front_default);
+                //console.log(singleData.sprites.front_default);
 
                 pokemonList.innerHTML += 
-                "<h3>" + singleData.name + "</h3><img src=\"" + singleData.sprites.front_default + "\" >";
+                "<h3>" + singleData.name + "</h3><img src=\"" + singleData.sprites.front_default + "\" >" + "<img src=\"" + singleData.sprites.back_default + "\" >";
             }
         }
 
