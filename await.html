@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Async List</title>
+</head>
+<body>
+    <h1>
+        Pokemon Lists
+    </h1>
+
+    <div id="pokemonList">
+
+    </div>
+
+    <script>
+
+        //console.log("1. Define API URL");
+        let url = "https://pokeapi.co/api/v2/pokemon";
+
+        var pokemonList = document.getElementById("pokemonList");
+
+        //console.log("2. Define Async Function");
+        async function GetPokemon()
+        {
+            //console.log("3. Fetch Pokemon Data");
+            let fetchResponse = await fetch(url);
+            console.log(fetchResponse);
+
+            //console.log("4. Convert To JSON");
+            let data = await fetchResponse.json();
+
+            //console.log("5. Output Data");
+            console.log(data.results[0]);
+
+            for(let i = 0; i < data.results.length; i++)
+            {
+                let singleUrl = url + "/" + data.results[i].name
+
+                let singleRes = await fetch(singleUrl);
+                let singleData = await singleRes.json();
+
+                console.log(singleData.sprites.front_default);
+
+                pokemonList.innerHTML += 
+                "<h3>" + singleData.name + "</h3><img src=\"" + singleData.sprites.front_default + "\" >";
+            }
+        }
+
+        //console.log("6. Execute Async Function");
+        GetPokemon();
+
+        //console.log("7. End Script");
+    </script>
+</body>
+</html>
